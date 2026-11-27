@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GhostTown — Digital Archaeology</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">✦ Digital Archaeology Terminal</div>
+    <h1>GhostTown</h1>
+    <p class="tagline">Unearth the history of abandoned websites — snapshots, fossils, and the links between.</p>
+    <form id="search-form" class="search-bar">
+      <input id="domain-input" type="text" placeholder="Enter a domain, e.g. example.com" required autocomplete="off">
+      <button type="submit">Excavate</button>
+    </form>
+    <div class="hint">Free · archive data · cached locally</div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="archaeology">Archaeology</button>
+  <button class="tab" data-tab="evolution">Evolution</button>
+  <button class="tab" data-tab="fossils">Fossils</button>
+  <button class="tab" data-tab="relationships">Relationships</button>
+  <button class="tab" data-tab="report">Report</button>
+</nav>
+
+<main class="content" id="content">
+  <section class="panel empty-state">
+    <h2>Ready to excavate</h2>
+    <p>Enter a domain above to begin its archaeological survey.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>GhostTown — built on the Internet Archive CDX API. Availability of snapshots depends on archive coverage.</span>
+</footer>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
