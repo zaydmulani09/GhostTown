@@ -1,0 +1,18 @@
+[project]
+name = "ghosttown"
+version = "1.0.0"
+description = "Digital archaeology for abandoned websites — history, evolution, fossils and relationships from the Internet Archive."
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0",
+    "requests>=2.31",
+]
+
+[project.scripts]
+ghosttown = "ghosttown.app:run_server"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+packages = ["ghosttown"]
