@@ -11,10 +11,19 @@ class Reporter:
     def __init__(self, archiver=None, analyzer=None, reports_dir=None):
         self.archiver = archiver or Archiver()
         self.analyzer = analyzer or Analyzer(self.archiver)
-        self.reports_dir = Path(reports_dir) if reports_dir else (
+        requested = Path(reports_dir) if reports_dir else (
             Path(__file__).resolve().parent.parent / "reports"
         )
-        self.reports_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            requested.mkdir(parents=True, exist_ok=True)
+            probe = requested / ".write-test"
+            probe.write_text("ok", encoding="utf-8")
+            probe.unlink()
+            self.reports_dir = requested
+        except OSError:
+            import tempfile
+            self.reports_dir = Path(tempfile.gettempdir()) / "ghosttown-reports"
+            self.reports_dir.mkdir(parents=True, exist_ok=True)
 
     def build_report_data(self, domain, max_snapshots=6):
         host = self.archiver.normalize(domain)
@@ -35,7 +44,11 @@ class Reporter:
         payload = data or self.build_report_data(domain, max_snapshots)
         host = self.archiver.normalize(domain)
         path = self.reports_dir / f"{host.replace('.', '_')}.json"
-        path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+        try:
+            path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+        except OSError:
+            # Read-only filesystem (serverless): skip persistence.
+            pass
         return path
 
     def save_html(self, domain, data=None, max_snapshots=6):
@@ -96,7 +109,11 @@ class Reporter:
   <p class="muted">Report reflects archive data as available; reconstructions may be incomplete.</p>
 </body>
 </html>"""
-        path.write_text(html, encoding="utf-8")
+        try:
+            path.write_text(html, encoding="utf-8")
+        except OSError:
+            # Read-only filesystem (serverless): skip persistence.
+            pass
         return path
 
     def save_both(self, domain, max_snapshots=6):

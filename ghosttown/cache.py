@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import tempfile
 import time
 from pathlib import Path
 
@@ -12,8 +13,17 @@ class Cache:
     """File-backed cache keyed by a digest, with a TTL."""
 
     def __init__(self, directory=None, ttl=86400):
-        self.dir = Path(directory) if directory else DEFAULT_CACHE_DIR
-        self.dir.mkdir(parents=True, exist_ok=True)
+        requested = Path(directory) if directory else DEFAULT_CACHE_DIR
+        try:
+            requested.mkdir(parents=True, exist_ok=True)
+            # Probe writability; Vercel mounts a read-only /var/task.
+            probe = requested / ".write-test"
+            probe.write_text("ok", encoding="utf-8")
+            probe.unlink()
+            self.dir = requested
+        except OSError:
+            self.dir = Path(tempfile.gettempdir()) / "ghosttown-cache"
+            self.dir.mkdir(parents=True, exist_ok=True)
         self.ttl = ttl
 
     def _key(self, key):
@@ -32,13 +42,21 @@ class Cache:
         return payload["data"]
 
     def set(self, key, data):
-        path = self.dir / f"{self._key(key)}.json"
-        path.write_text(
-            json.dumps({"cached_at": time.time(), "data": data}),
-            encoding="utf-8",
-        )
+        try:
+            path = self.dir / f"{self._key(key)}.json"
+            path.write_text(
+                json.dumps({"cached_at": time.time(), "data": data}),
+                encoding="utf-8",
+            )
+        except OSError:
+            # Read-only filesystem (serverless): skip persistence; the data
+            # still flows back to the caller.
+            pass
         return data
 
     def clear(self):
         for path in self.dir.glob("*.json"):
-            path.unlink()
+            try:
+                path.unlink()
+            except OSError:
+                pass
