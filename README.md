@@ -1,19 +1,19 @@
 # GhostTown
 
-**Digital archaeology for abandoned websites.** GhostTown unearths a forgotten website's history from the Internet Archive's CDX/Wayback data — earliest and latest snapshots, year-by-year evolution, missing resources, obsolete technologies, external relationship graphs, and downloadable HTML + JSON reports.
+GhostTown digs up a forgotten website's history from the Internet Archive's CDX/Wayback data. It finds the earliest and latest snapshots, tracks how the site changed year by year, and lists missing resources, obsolete technologies and external links. Reports download as HTML and JSON.
 
 ![Status](https://img.shields.io/badge/status-active-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue) ![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
 
 ## Features
 
-- **Domain archaeology** — earliest/latest snapshots, status codes and a chronological timeline (CDX + Wayback)
-- **Website evolution** — year-by-year snapshot/link/availability trends with title and link signals
-- **Digital fossils** — technologies, file formats and disappeared links across sampled snapshots
-- **Relationship mapping** — external domains referenced from archived pages, with link counts
-- **Historical reconstruction** — visual timeline with side-by-side snapshot comparison
-- **Archaeology reports** — downloadable HTML and JSON reports in `reports/`
-- **Local TTL cache** — file-backed SHA256 cache (default 24h) to avoid hammering the archive
-- **Robust error handling** — unavailable snapshots, network failures and incomplete archive data handled gracefully
+- Domain archaeology: earliest/latest snapshots, status codes and a chronological timeline (CDX + Wayback)
+- Website evolution: year-by-year snapshot/link/availability trends with title and link signals
+- Digital fossils: technologies, file formats and disappeared links across sampled snapshots
+- Relationship mapping: external domains referenced from archived pages, with link counts
+- Historical reconstruction: visual timeline with side-by-side snapshot comparison
+- Archaeology reports: downloadable HTML and JSON reports in `reports/`
+- Local TTL cache: file-backed SHA256 cache (default 24h) to avoid hammering the archive
+- Error handling: unavailable snapshots, network failures and incomplete archive data handled gracefully
 
 ## Architecture overview
 
@@ -31,10 +31,10 @@ templates/index.html   ──  static/css/style.css   ──  static/js/app.js
    └──────────────┘
 ```
 
-- **Backend** — Python / Flask (`ghosttown/` package)
-- **Data source** — Internet Archive CDX/Wayback (`web.archive.org`) — no API keys required
-- **Cache** — file-backed, SHA256-keyed, 24h default TTL (`data/cache/`)
-- **Reports** — generated under `reports/` (HTML + JSON)
+- Backend: Python / Flask (`ghosttown/` package)
+- Data source: Internet Archive CDX/Wayback (`web.archive.org`), no API keys required
+- Cache: file-backed, SHA256-keyed, 24h default TTL (`data/cache/`)
+- Reports: generated under `reports/` (HTML + JSON)
 
 ## Installation
 
@@ -74,10 +74,10 @@ python3 -m pytest
 
 ## Limitations and data-source information
 
-- Archive access is rate-limited and sometimes incomplete — results are labelled as estimates where data is missing.
+- Archive access is rate-limited and sometimes incomplete, so results are labelled as estimates where data is missing.
 - No historical information is fabricated: missing snapshots are reported as estimates or noted as unavailable.
 - The interface is a demo dashboard; archive retrieval may be slow for obscure domains.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
